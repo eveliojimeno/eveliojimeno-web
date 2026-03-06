@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evelio Jimeno — Explorador de ideas, builder en progreso</title>
+  <meta name="description" content="Evelio Jimeno Ruiz. 15 años financiando la innovación de otros. Ahora es mi turno." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --accent: #5BB8D4;
+      --navy: #1B5F7A;
+      --text: #F0F0F0;
+      --text-secondary: #9AA0A6;
+      --card-bg: #111118;
+      --border: #1B5F7A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ─── UTILITIES ─────────────────────────────── */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto;
+      width: 60%;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(91, 184, 212, 0.1);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(10, 10, 15, 0.98);
+      border-top: 1px solid rgba(91, 184, 212, 0.1);
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      max-height: 300px;
+      padding: 1rem 0;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.75rem 5%;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+      background: rgba(91, 184, 212, 0.05);
+    }
+
+    /* ─── HERO ───────────────────────────────────── */
+    #hero {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      padding: 6rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(91, 184, 212, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -150px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(27, 95, 122, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      width: 100%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Hero visual SVG ── */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+    }
+
+    .wave-1 { animation: wf1 7s ease-in-out infinite; }
+    .wave-2 { animation: wf2 9s ease-in-out infinite; }
+    .wave-3 { animation: wf3 11s ease-in-out infinite; }
+    .dot-group { animation: wf1 7s ease-in-out infinite; }
+    .dot-pulse { animation: dp 2.5s ease-in-out infinite; }
+
+    @keyframes wf1 {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+    @keyframes wf2 {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(11px); }
+    }
+    @keyframes wf3 {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes dp {
+      0%, 100% { opacity: 1;   r: 5; }
+      50%       { opacity: 0.5; r: 7; }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+
+    .hero-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      max-width: 680px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #0a0a0f;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover {
+      background: #79c9e0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(91, 184, 212, 0.3);
+    }
+
+    /* ─── QUIÉN SOY ──────────────────────────────── */
+    #quien-soy {
+      padding: 6rem 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+
+    .quien-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .profile-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-photo {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 40px rgba(91, 184, 212, 0.2);
+    }
+
+    .bio-text p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .bio-text p:first-child {
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    /* ─── PROYECTOS ──────────────────────────────── */
+    #proyectos {
+      padding: 6rem 0;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.5rem;
+    }
+
+    .cards-grid .card:nth-child(1),
+    .cards-grid .card:nth-child(2),
+    .cards-grid .card:nth-child(3) {
+      grid-column: span 2;
+    }
+
+    .cards-grid .card:nth-child(4) {
+      grid-column: 2 / 4;
+    }
+
+    .cards-grid .card:nth-child(5) {
+      grid-column: 4 / 6;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(91, 184, 212, 0.04), transparent 60%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 30px rgba(91, 184, 212, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    .card-desc + .btn-card {
+      margin-top: 1.25rem;
+    }
+
+    .btn-card {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-card:hover {
+      background: var(--accent);
+      color: #0a0a0f;
+    }
+
+    .badge-soon {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(91, 184, 212, 0.1);
+      border: 1px solid rgba(91, 184, 212, 0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    /* ─── NEWSLETTER ─────────────────────────────── */
+    #newsletter {
+      padding: 5rem 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #newsletter::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(91, 184, 212, 0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .newsletter-inner {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .newsletter-logo-wrap {
+      flex-shrink: 0;
+      width: 140px;
+      height: 140px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .newsletter-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .newsletter-text .section-label {
+      margin-bottom: 0.25rem;
+    }
+
+    .newsletter-text h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .newsletter-text p {
+      font-size: 1rem;
+      color: rgba(240, 240, 240, 0.75);
+      max-width: 520px;
+      margin-bottom: 1.75rem;
+      line-height: 1.75;
+    }
+
+    /* ─── CONTACTO ───────────────────────────────── */
+    #contacto {
+      padding: 6rem 0;
+    }
+
+    .contact-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-intro {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1rem;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(91, 184, 212, 0.1);
+      border: 1px solid rgba(91, 184, 212, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a {
+      color: var(--text);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+
+      #hero { padding: 3.5rem 0 3rem; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+
+      .quien-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .profile-photo-wrap { order: -1; }
+      .profile-photo { width: 190px; height: 190px; }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid .card:nth-child(1),
+      .cards-grid .card:nth-child(2),
+      .cards-grid .card:nth-child(3),
+      .cards-grid .card:nth-child(4),
+      .cards-grid .card:nth-child(5) {
+        grid-column: auto;
+      }
+
+      .newsletter-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+      }
+
+      .newsletter-text p { margin: 0 auto 1.75rem; }
+
+      .section-divider { width: 80%; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-name { letter-spacing: -0.02em; }
+      .card { padding: 1.5rem; }
+      #quien-soy, #proyectos, #contacto { padding: 4rem 0; }
+      #newsletter { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══════════════════════════════════════════════ -->
+  <header>
+    <nav class="container">
+      <a href="#hero" class="nav-logo">Evelio Jimeno</a>
+      <ul class="nav-links">
+        <li><a href="#quien-soy">Quién soy</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#quien-soy">Quién soy</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ HERO ════════════════════════════════════════════ -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- Texto -->
+          <div class="hero-content fade-in">
+            <span class="hero-eyebrow">Bienvenido</span>
+            <h1 class="hero-name">Evelio<br /><span>Jimeno</span></h1>
+            <p class="hero-tagline">
+              Llevo 15 años financiando la innovación de otros.<br />
+              Ahora es mi turno.
+            </p>
+            <p class="hero-sub">Explorador de ideas, builder en progreso, eterno curioso.</p>
+            <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener" class="btn-primary">
+              Suscríbete a Debajo del Agua →
+            </a>
+          </div>
+
+          <!-- Visual SVG -->
+          <div class="hero-visual" aria-hidden="true">
+            <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Glow suave para ondas -->
+                <filter id="glow-wave" x="-8%" y="-80%" width="116%" height="260%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <!-- Glow fuerte para el punto -->
+                <filter id="glow-dot" x="-120%" y="-120%" width="340%" height="340%">
+                  <feGaussianBlur stdDeviation="7" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <!-- Gradiente para la onda principal -->
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#5BB8D4" stop-opacity="0.2"/>
+                  <stop offset="40%"  stop-color="#5BB8D4" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#5BB8D4" stop-opacity="0.2"/>
+                </linearGradient>
+                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#1B5F7A" stop-opacity="0.1"/>
+                  <stop offset="50%"  stop-color="#1B5F7A" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#1B5F7A" stop-opacity="0.1"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Onda 3 — fondo, muy sutil, #5BB8D4 bajo opacidad -->
+              <g class="wave-3">
+                <path
+                  d="M 0,155 C 70,125 140,185 210,155 C 280,125 350,185 420,155 C 460,140 490,148 520,155"
+                  stroke="#5BB8D4" stroke-width="1" stroke-opacity="0.25"
+                  filter="url(#glow-wave)"
+                />
+              </g>
+
+              <!-- Onda 2 — media, #1B5F7A -->
+              <g class="wave-2">
+                <path
+                  d="M 0,250 C 80,205 170,295 260,250 C 350,205 435,295 520,250"
+                  stroke="url(#grad2)" stroke-width="1.8"
+                  filter="url(#glow-wave)"
+                />
+              </g>
+
+              <!-- Onda 1 — principal, #5BB8D4, la más brillante -->
+              <g class="wave-1">
+                <path
+                  d="M 0,210 C 80,163 170,257 260,210 C 350,163 435,257 520,210"
+                  stroke="url(#grad1)" stroke-width="2.5"
+                  filter="url(#glow-wave)"
+                />
+              </g>
+
+              <!-- Punto brillante centrado en la onda principal -->
+              <g class="dot-group">
+                <circle cx="260" cy="210" r="10" fill="#5BB8D4" fill-opacity="0.12" filter="url(#glow-dot)"/>
+                <circle cx="260" cy="210" r="4.5" fill="#5BB8D4" filter="url(#glow-dot)">
+                  <animate attributeName="r" values="4.5;6.5;4.5" dur="2.5s" repeatCount="indefinite"/>
+                  <animate attributeName="fill-opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Anillo exterior pulsante -->
+                <circle cx="260" cy="210" r="12" stroke="#5BB8D4" stroke-width="1" fill="none" stroke-opacity="0.5">
+                  <animate attributeName="r" values="12;18;12" dur="2.5s" repeatCount="indefinite"/>
+                  <animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+              </g>
+
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ QUIÉN SOY ══════════════════════════════════════ -->
+    <section id="quien-soy">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">Sobre mí</p>
+          <h2 class="section-title">Quién soy</h2>
+        </div>
+        <div class="quien-grid">
+          <div class="profile-photo-wrap fade-in">
+            <img
+              src="02_Evelio_Jimeno_Ruiz_2026.jpg"
+              alt="Foto de Evelio Jimeno Ruiz"
+              class="profile-photo"
+            />
+          </div>
+          <div class="bio-text fade-in">
+            <p>Pasé más de 15 años ayudando a startups e innovadores a conseguir financiación pública para sus proyectos de I+D. En 2017 fundé EJ Innovation y continué como socio en innCome hasta 2026. Trabajé mucho, lo hice bien, me fue bien. También he cometido errores. Pero llegó un momento en que sentí que era hora de apostar por mis propias ideas.</p>
+            <p>He vendido mis participaciones en la empresa y estoy en transición. Sin red. Con respeto, pero con ganas.</p>
+            <p>Me apasiona la tecnología, la inteligencia artificial y este momento histórico que estamos viviendo. Creo que es el momento perfecto para hacer cosas que antes parecían imposibles. Y lo estoy comprobando en primera persona.</p>
+            <p>Pienso diferente. A veces eso complica las cosas, otras veces es mi mayor ventaja.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ PROYECTOS ═══════════════════════════════════════ -->
+    <section id="proyectos">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">En lo que trabajo</p>
+          <h2 class="section-title">Proyectos</h2>
+        </div>
+        <div class="cards-grid">
+
+          <div class="card fade-in">
+            <div class="card-icon">🎓</div>
+            <h3 class="card-title">
+              Formación en Financiación I+D
+              <span class="badge-soon">Próximamente</span>
+            </h3>
+            <p class="card-desc">Todo lo que aprendí en 15 años, condensado para que tú no tardes 15.</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="card-icon">📖</div>
+            <h3 class="card-title">El libro</h3>
+            <p class="card-desc">Escribiendo. Sin título aún. Pero con mucho que contar.</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="card-icon">💻</div>
+            <h3 class="card-title">Proyecto en desarrollo</h3>
+            <p class="card-desc">Algo está cocinándose. Cuando esté listo, lo sabrás.</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="card-icon">🌊</div>
+            <h3 class="card-title">Debajo del Agua</h3>
+            <p class="card-desc">Ideas, reflexiones y cosas que pasan desapercibidas. Cada semana en tu correo.</p>
+            <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener" class="btn-card">
+              Leer newsletter →
+            </a>
+          </div>
+
+          <div class="card fade-in">
+            <div class="card-icon">🤝</div>
+            <h3 class="card-title">Advisor de startups</h3>
+            <p class="card-desc">Estrategia, crecimiento y escalado para founders que quieren ir más rápido. ¿Hablamos?</p>
+            <a href="#contacto" class="btn-card">Hablemos →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ NEWSLETTER ══════════════════════════════════════ -->
+    <section id="newsletter">
+      <div class="container">
+        <div class="newsletter-inner fade-in">
+          <div class="newsletter-logo-wrap">
+            <img
+              src="01_logo_debajo_del_agua_colores.jpg"
+              alt="Logo Debajo del Agua"
+            />
+          </div>
+          <div class="newsletter-text">
+            <p class="section-label">Newsletter semanal</p>
+            <h2>Debajo del Agua</h2>
+            <p>Una newsletter sobre lo que no se ve a simple vista. Tecnología, ideas y reflexiones para los que prefieren pensar antes de opinar.</p>
+            <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener" class="btn-primary">
+              Suscribirme gratis →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ CONTACTO ════════════════════════════════════════ -->
+    <section id="contacto">
+      <div class="container">
+        <div class="fade-in" style="text-align: center;">
+          <p class="section-label">Hablemos</p>
+          <h2 class="section-title">Contacto</h2>
+        </div>
+        <div class="contact-content fade-in">
+          <p class="contact-intro">"Si has llegado hasta aquí, probablemente tenemos cosas interesantes que decirnos."</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <a href="mailto:hola@eveliojimeno.com">hola@eveliojimeno.com</a>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">in</div>
+              <a href="https://linkedin.com/in/eveliojimeno" target="_blank" rel="noopener">linkedin.com/in/eveliojimeno</a>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🌊</div>
+              <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener">debajodelagua.substack.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ══════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Evelio Jimeno — Hecho con curiosidad y sin red.</p>
+    </div>
+  </footer>
+
+  <!-- ═══ JS ══════════════════════════════════════════════ -->
+  <script>
+    // ── Hamburger menu ──────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Fade-in on scroll ──────────────────────────────
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            // Stagger cards slightly
+            const delay = entry.target.closest('.cards-grid')
+              ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 100
+              : 0;
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, delay);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
