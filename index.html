@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <style>
     *, *::before, *::after {
@@ -17,13 +18,14 @@
     }
 
     :root {
-      --bg: #0a0a0f;
+      --bg: #FFFFFF;
       --accent: #5BB8D4;
       --navy: #1B5F7A;
-      --text: #F0F0F0;
-      --text-secondary: #9AA0A6;
-      --card-bg: #111118;
-      --border: #1B5F7A;
+      --text: #0a0a0f;
+      --text-secondary: #4A5568;
+      --card-bg: #FFFFFF;
+      --border: #E2E8F0;
+      --bg-alt: #F0F7FA;
     }
 
     html {
@@ -84,10 +86,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 10, 15, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(91, 184, 212, 0.1);
+      border-bottom: none;
+      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
     }
 
     nav {
@@ -150,8 +153,8 @@
       display: none;
       flex-direction: column;
       gap: 0;
-      background: rgba(10, 10, 15, 0.98);
-      border-top: 1px solid rgba(91, 184, 212, 0.1);
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid #E2E8F0;
       padding: 0;
       max-height: 0;
       overflow: hidden;
@@ -169,7 +172,7 @@
       color: var(--text-secondary);
       font-size: 1rem;
       font-weight: 500;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid #E2E8F0;
       transition: color 0.2s, background 0.2s;
     }
 
@@ -186,27 +189,29 @@
       padding: 6rem 0 4rem;
       position: relative;
       overflow: hidden;
+      background: linear-gradient(110deg, #FFFFFF 45%, #E8F4F8 100%);
     }
 
+    /* Aurora efecto esquina superior derecha */
     #hero::before {
       content: '';
       position: absolute;
-      top: -200px;
-      right: -200px;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(91, 184, 212, 0.07) 0%, transparent 70%);
+      top: -180px;
+      right: -180px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(91, 184, 212, 0.08) 0%, transparent 65%);
       pointer-events: none;
     }
 
     #hero::after {
       content: '';
       position: absolute;
-      bottom: -150px;
-      left: -150px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(27, 95, 122, 0.08) 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(91, 184, 212, 0.04) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -288,8 +293,8 @@
 
     .hero-tagline {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.2rem, 3vw, 1.75rem);
-      font-weight: 600;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 700;
       color: var(--text);
       line-height: 1.4;
       margin-bottom: 1rem;
@@ -325,6 +330,7 @@
     /* ─── QUIÉN SOY ──────────────────────────────── */
     #quien-soy {
       padding: 6rem 0;
+      background: var(--bg);
     }
 
     .section-label {
@@ -357,12 +363,16 @@
     }
 
     .profile-photo {
-      width: 240px;
-      height: 240px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 40px rgba(91, 184, 212, 0.2);
+      object-position: center top;
+      border: 3px solid transparent;
+      background-image: linear-gradient(white, white), linear-gradient(135deg, #5BB8D4, #1B5F7A);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 4px 24px rgba(91, 184, 212, 0.2);
     }
 
     .bio-text p {
@@ -380,50 +390,44 @@
     /* ─── PROYECTOS ──────────────────────────────── */
     #proyectos {
       padding: 6rem 0;
+      background: var(--bg-alt);
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
-    }
-
-    .cards-grid .card:nth-child(1),
-    .cards-grid .card:nth-child(2),
-    .cards-grid .card:nth-child(3) {
-      grid-column: span 2;
-    }
-
-    .cards-grid .card:nth-child(4) {
-      grid-column: 2 / 4;
-    }
-
-    .cards-grid .card:nth-child(5) {
-      grid-column: 4 / 6;
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: 16px;
       padding: 2rem;
-      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      transition: box-shadow 0.3s, transform 0.3s;
       position: relative;
       overflow: hidden;
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.05),
+        0 4px 12px rgba(0, 0, 0, 0.07),
+        0 8px 24px rgba(91, 184, 212, 0.05);
     }
 
     .card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top left, rgba(91, 184, 212, 0.04), transparent 60%);
+      background: radial-gradient(circle at top left, rgba(91, 184, 212, 0.03), transparent 60%);
       pointer-events: none;
     }
 
     .card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 4px 30px rgba(91, 184, 212, 0.12);
       transform: translateY(-4px);
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.07),
+        0 10px 28px rgba(0, 0, 0, 0.09),
+        0 20px 48px rgba(91, 184, 212, 0.12);
     }
 
     .card-icon {
@@ -446,8 +450,22 @@
       margin-bottom: 0;
     }
 
-    .card-desc + .btn-card {
+    .card-desc + .btn-card,
+    .card-desc + .btn-card-static {
+      display: inline-block;
       margin-top: 1.25rem;
+    }
+
+    .btn-card-static {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      cursor: default;
+      opacity: 0.55;
     }
 
     .btn-card {
@@ -532,7 +550,7 @@
       font-size: clamp(1.6rem, 3.5vw, 2.2rem);
       font-weight: 800;
       margin-bottom: 0.75rem;
-      color: var(--text);
+      color: #F0F0F0;
     }
 
     .newsletter-text p {
@@ -546,7 +564,18 @@
     /* ─── CONTACTO ───────────────────────────────── */
     #contacto {
       padding: 6rem 0;
+      background: #0a0a0f;
     }
+
+    #contacto .section-title,
+    #contacto .contact-item a {
+      color: #F0F0F0;
+    }
+
+    #contacto .contact-intro {
+      color: rgba(240, 240, 240, 0.65);
+    }
+
 
     .contact-content {
       max-width: 600px;
@@ -576,16 +605,19 @@
     }
 
     .contact-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(91, 184, 212, 0.1);
-      border: 1px solid rgba(91, 184, 212, 0.2);
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .contact-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #5BB8D4;
     }
 
     .contact-item a {
@@ -600,15 +632,15 @@
 
     /* ─── FOOTER ─────────────────────────────────── */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: #0a0a0f;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       padding: 2rem 0;
       text-align: center;
     }
 
     footer p {
       font-size: 0.82rem;
-      color: var(--text-secondary);
-      opacity: 0.6;
+      color: rgba(240, 240, 240, 0.35);
     }
 
     /* ─── RESPONSIVE ─────────────────────────────── */
@@ -631,14 +663,6 @@
 
       .cards-grid {
         grid-template-columns: 1fr;
-      }
-
-      .cards-grid .card:nth-child(1),
-      .cards-grid .card:nth-child(2),
-      .cards-grid .card:nth-child(3),
-      .cards-grid .card:nth-child(4),
-      .cards-grid .card:nth-child(5) {
-        grid-column: auto;
       }
 
       .newsletter-inner {
@@ -696,10 +720,10 @@
             <span class="hero-eyebrow">Bienvenido</span>
             <h1 class="hero-name">Evelio<br /><span>Jimeno</span></h1>
             <p class="hero-tagline">
-              Llevo 15 años financiando la innovación de otros.<br />
+              Llevo 15 años financiando la innovación de mis clientes.<br />
               Ahora es mi turno.
             </p>
-            <p class="hero-sub">Explorador de ideas, builder en progreso, eterno curioso.</p>
+            <p class="hero-sub">Explorador de ideas, builder en progreso.</p>
             <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener" class="btn-primary">
               Suscríbete a Debajo del Agua →
             </a>
@@ -826,39 +850,32 @@
 
           <div class="card fade-in">
             <div class="card-icon">🎓</div>
-            <h3 class="card-title">
-              Formación en Financiación I+D
-              <span class="badge-soon">Próximamente</span>
-            </h3>
-            <p class="card-desc">Todo lo que aprendí en 15 años, condensado para que tú no tardes 15.</p>
+            <h3 class="card-title">Formación en Financiación I+D</h3>
+            <p class="card-desc">15 años de experiencia condensados. Aprende rápido, aplica desde el primer día.</p>
+            <a href="#contacto" class="btn-card">Quiero saber más →</a>
           </div>
 
           <div class="card fade-in">
-            <div class="card-icon">📖</div>
-            <h3 class="card-title">El libro</h3>
-            <p class="card-desc">Escribiendo. Sin título aún. Pero con mucho que contar.</p>
-          </div>
-
-          <div class="card fade-in">
-            <div class="card-icon">💻</div>
-            <h3 class="card-title">Proyecto en desarrollo</h3>
-            <p class="card-desc">Algo está cocinándose. Cuando esté listo, lo sabrás.</p>
+            <div class="card-icon">🤝</div>
+            <h3 class="card-title">Advisor de Startups</h3>
+            <p class="card-desc">Estrategia, crecimiento y escalado para founders que quieren ir más lejos.</p>
+            <a href="#contacto" class="btn-card">Hablemos →</a>
           </div>
 
           <div class="card fade-in">
             <div class="card-icon">🌊</div>
             <h3 class="card-title">Debajo del Agua</h3>
-            <p class="card-desc">Ideas, reflexiones y cosas que pasan desapercibidas. Cada semana en tu correo.</p>
+            <p class="card-desc">Reflexiones sobre innovación y startups. Lo que pasa bajo la superficie. Cada semana en tu correo.</p>
             <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener" class="btn-card">
               Leer newsletter →
             </a>
           </div>
 
           <div class="card fade-in">
-            <div class="card-icon">🤝</div>
-            <h3 class="card-title">Advisor de startups</h3>
-            <p class="card-desc">Estrategia, crecimiento y escalado para founders que quieren ir más rápido. ¿Hablamos?</p>
-            <a href="#contacto" class="btn-card">Hablemos →</a>
+            <div class="card-icon">💻</div>
+            <h3 class="card-title">Proyecto en desarrollo</h3>
+            <p class="card-desc">Hay algo en el horno. Cuando sea el momento, lo compartiré aquí.</p>
+            <span class="btn-card-static">Próximamente</span>
           </div>
 
         </div>
@@ -897,18 +914,33 @@
           <h2 class="section-title">Contacto</h2>
         </div>
         <div class="contact-content fade-in">
-          <p class="contact-intro">"Si has llegado hasta aquí, probablemente tenemos cosas interesantes que decirnos."</p>
+          <p class="contact-intro">Para proyectos, colaboraciones o ideas que merezcan una charla.</p>
           <div class="contact-items">
             <div class="contact-item">
-              <div class="contact-icon">✉️</div>
+              <div class="contact-icon">
+                <!-- Email: sobre -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
+                </svg>
+              </div>
               <a href="mailto:hola@eveliojimeno.com">hola@eveliojimeno.com</a>
             </div>
             <div class="contact-item">
-              <div class="contact-icon">in</div>
+              <div class="contact-icon">
+                <!-- LinkedIn -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-2 14v-5.5c0-1.38-.56-2.5-2.17-2.5C13.6 9 13 9.8 12.75 10.4h-.02V9.25H10.5V17h2.35v-3.65c0-.99.19-1.95 1.41-1.95 1.2 0 1.24 1.13 1.24 2.01V17H17zM7.25 8a1.38 1.38 0 1 0 0-2.75A1.38 1.38 0 0 0 7.25 8zM8.42 17V9.25H6.08V17h2.34z"/>
+                </svg>
+              </div>
               <a href="https://linkedin.com/in/eveliojimeno" target="_blank" rel="noopener">linkedin.com/in/eveliojimeno</a>
             </div>
             <div class="contact-item">
-              <div class="contact-icon">🌊</div>
+              <div class="contact-icon">
+                <!-- Substack: ondas -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 5.5H2V3.5h20v2zm0 4H2v2h20V9.5zM2 15.5h20v5.08L12 17.5 2 20.58V15.5z"/>
+                </svg>
+              </div>
               <a href="https://debajodelagua.substack.com/" target="_blank" rel="noopener">debajodelagua.substack.com</a>
             </div>
           </div>
